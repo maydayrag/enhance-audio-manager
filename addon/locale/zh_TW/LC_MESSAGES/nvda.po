@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Enhance Audio Manager 1.4\n"
+"Project-Id-Version: Enhance Audio Manager 1.5\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -263,3 +263,6 @@ msgstr "{state}，{name}"
 #, python-brace-format
 msgid "Locked, {description}"
 msgstr "已鎖定，{description}"
+
+msgid "System Sounds"
+msgstr "系統音效"

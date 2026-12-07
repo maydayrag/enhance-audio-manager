@@ -53,6 +53,24 @@ class PerformanceTests(unittest.TestCase):
         endpoint.OpenPropertyStore.return_value.GetAt.assert_not_called()
         variant.clear.assert_called_once()
 
+    def test_system_sounds_session_uses_catalog_name(self):
+        import gettext
+        raw = r"@%SystemRoot%\System32\AudioSrv.Dll,-202"
+        sessions = [
+            SimpleNamespace(DisplayName=display, Process=process, SimpleAudioVolume=Mock(),
+                            InstanceIdentifier=str(i), ProcessId=i)
+            for i, (display, process) in enumerate([
+                (raw, None), ('Media player', None), (raw, Mock()), ('', None)
+            ])
+        ]
+        sessions[2].Process.name.return_value = 'music.exe'
+        for lang, expected in [('en', 'System Sounds'), ('zh_TW', '系統音效')]:
+            with self.subTest(lang=lang), patch.object(AudioUtilities, 'GetAllSessions', return_value=sessions):
+                self.ns['_'] = gettext.translation('nvda', ROOT / 'addon/locale', [lang]).gettext
+                targets = self.backend.listSessions()
+                self.assertEqual([t.name for t in targets], [expected, 'Media player', 'music.exe', 'PID 3'])
+                self.assertIs(targets[0].volumeInterface, sessions[0].SimpleAudioVolume)
+
     def test_variant_cleared_on_conversion_error(self):
         endpoint = Mock()
         variant = endpoint.OpenPropertyStore.return_value.GetValue.return_value

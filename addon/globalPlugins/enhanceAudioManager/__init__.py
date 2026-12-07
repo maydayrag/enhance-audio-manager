@@ -266,6 +266,9 @@ class CoreAudioBackend:
 				continue
 			process = session.Process
 			name = process.name() if process is not None else session.DisplayName
+			# Windows 用 AudioSrv 的字串資源表示系統音效，依 NVDA 的語言顯示名稱。
+			if process is None and name and name.casefold() == r"@%systemroot%\system32\audiosrv.dll,-202":
+				name = _("System Sounds")
 			if not name:
 				name = f"PID {session.ProcessId}"
 			results.append(
