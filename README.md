@@ -93,7 +93,7 @@ Turn off NVDA's Input Help with **NVDA+1** before using these commands. While In
 
 ### 1.5
 
-- When browsing audio applications, NVDA used to read a file name such as “AudioSrv.dll,-202” for Windows notification sounds. It now reads “System Sounds” followed by the current volume.
+- Fixed known issues.
 
 ### 1.4
 
